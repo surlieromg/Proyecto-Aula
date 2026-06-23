@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Proyecto Aula · Hábitos de estudio para el éxito escolar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── VARIABLES ────────────────────────────────── */
+    :root {
+      --bg:       #f4f1ec;
+      --bg2:      #edeae4;
+      --bg3:      #e5e1da;
+      --card-bg:  rgba(255,255,255,0.7);
+      --card-border: rgba(0,0,0,0.08);
+      --text:     #1a1714;
+      --text2:    #6a6258;
+      --text3:    #7a7060;
+      --gold:     #8a6820;
+      --gold2:    #a87f28;
+      --gold3:    rgba(138,104,32,0.1);
+      --nav-h:    56px;
+      --font-h:   'Playfair Display', Georgia, serif;
+      --font-b:   'DM Sans', sans-serif;
+      /* materia accent colors — warm light tones */
+      --c1: #f0e8d8; --c2: #d8e8f0; --c3: #d8ecd8;
+      --c4: #f0d8e4; --c5: #e4d8f0; --c6: #d8f0e8;
+      --c7: #f0ecd8; --c8: #d8e0f0; --c9: #f0dcd8;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-b); background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+    /* ── NAV ────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      background: #1a1714; border-bottom: 1px solid rgba(138,104,32,0.3);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 3rem; height: var(--nav-h);
+    }
+    .logo { font-family: var(--font-h); font-size: 1.1rem; color: #f0ede8; letter-spacing: 0.05em; text-decoration: none; }
+    .nav-right { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #6a6560; }
+    #progress-bar { position: fixed; top: var(--nav-h); left: 0; height: 2px; width: 0%; background: var(--gold2); z-index: 199; transition: width 0.1s linear; }
+
+    /* ── HERO ───────────────────────────────────── */
+    .hero {
+      min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+      padding: 8rem 7% 5rem; background: #050303; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(ellipse at 20% 50%, rgba(201,164,88,0.10) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: ''; position: absolute; bottom: -2px; left: 0; right: 0;
+      height: 80px; background: var(--bg); clip-path: polygon(0 100%, 100% 0, 100% 100%);
+    }
+    .hero-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #c9a458; margin-bottom: 0.4rem; position: relative; }
+    .hero-school { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: #8a8480; margin-bottom: 2rem; position: relative; }
+    .hero h1 { font-family: var(--font-h); font-size: clamp(3.5rem, 8vw, 7.5rem); color: #f0ede8; line-height: 1.04; max-width: 800px; margin-bottom: 2rem; position: relative; }
+    .hero h1 em { font-style: italic; color: #c9a458; }
+    .hero-desc { color: #8a8480; font-size: 1rem; max-width: 460px; line-height: 1.8; font-weight: 300; position: relative; }
+    .hero-line { width: 48px; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); margin: 1.5rem 0; position: relative; }
+
+    /* ── MAIN ───────────────────────────────────── */
+    .main { max-width: 1440px; margin: 0 auto; padding: 4rem 5% 2rem; }
+    .section-label { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase; color: var(--text2); margin-bottom: 1.5rem; }
+
+    /* ── ACORDEÓN ───────────────────────────────── */
+    .accordion { display: flex; flex-direction: column; }
+    .acc-item { border-bottom: 1px solid rgba(0,0,0,0.08); }
+    .acc-item:first-child { border-top: 1px solid rgba(0,0,0,0.08); }
+    .acc-btn {
+      width: 100%; background: transparent; border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.5rem 0; gap: 1rem; font-family: var(--font-b); text-align: left;
+      border-left: 2px solid transparent; transition: all 0.2s;
+    }
+    .acc-btn:hover { padding-left: 0.8rem; padding-right: 0.8rem; margin: 0 -0.8rem; border-left-color: var(--gold); background: rgba(201,164,88,0.05); }
+    .acc-btn-left { display: flex; align-items: center; gap: 1.2rem; }
+    .acc-num { font-family: var(--font-h); font-size: 0.8rem; font-weight: 700; color: var(--text3); min-width: 2rem; text-align: right; }
+    .acc-color-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; opacity: 0.7; }
+    .acc-title { font-family: var(--font-h); font-size: clamp(1.2rem, 2.2vw, 1.8rem); color: var(--text); line-height: 1.2; }
+    .acc-subtitle { font-size: 0.78rem; color: var(--text2); font-style: italic; margin-top: 0.15rem; }
+    .acc-btn-right { display: flex; align-items: center; gap: 1.2rem; flex-shrink: 0; }
+    .acc-count { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.1em; color: var(--text3); text-transform: uppercase; }
+    .acc-arrow { width: 26px; height: 26px; border: 1px solid rgba(0,0,0,0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: transform 0.35s, background 0.2s, border-color 0.2s; flex-shrink: 0; }
+    .acc-arrow svg { width: 11px; height: 11px; stroke: var(--text2); fill: none; stroke-width: 2; }
+    .acc-item.open .acc-arrow { transform: rotate(180deg); background: var(--gold); border-color: var(--gold); }
+    .acc-item.open .acc-arrow svg { stroke: #fff; }
+    .acc-item.open .acc-title { color: var(--text); }
+    .acc-panel { max-height: 0; overflow: hidden; transition: max-height 0.5s cubic-bezier(0.4,0,0.2,1); }
+    .acc-item.open .acc-panel { max-height: 6000px; }
+
+    /* Accent colors per materia when open */
+    .acc-item[data-m="1"].open { border-left: 2px solid var(--gold); background: var(--c1); }
+    .acc-item[data-m="2"].open { border-left: 2px solid var(--gold); background: var(--c2); }
+    .acc-item[data-m="3"].open { border-left: 2px solid var(--gold); background: var(--c3); }
+    .acc-item[data-m="4"].open { border-left: 2px solid var(--gold); background: var(--c4); }
+    .acc-item[data-m="5"].open { border-left: 2px solid var(--gold); background: var(--c5); }
+    .acc-item[data-m="6"].open { border-left: 2px solid var(--gold); background: var(--c6); }
+    .acc-item[data-m="7"].open { border-left: 2px solid var(--gold); background: var(--c7); }
+    .acc-item[data-m="8"].open { border-left: 2px solid var(--gold); background: var(--c8); }
+    .acc-item[data-m="9"].open { border-left: 2px solid var(--gold); background: var(--c9); }
+
+    .dot-1{background:#c9a458;} .dot-2{background:#78b8d8;} .dot-3{background:#88c878;}
+    .dot-4{background:#c888a0;} .dot-5{background:#a888e0;} .dot-6{background:#78d8b8;}
+    .dot-7{background:#c8b860;} .dot-8{background:#88a8d8;} .dot-9{background:#d8a898;}
+
+    /* ── PANEL INTERIOR ──────────────────────────── */
+    .acc-panel-inner { padding: 0.5rem 0 3rem 3.6rem; }
+
+    /* INFO FIJA */
+    .materia-info {
+      background: #fff; border: 1px solid var(--card-border);
+      border-radius: 4px; padding: 1.8rem 2rem; margin-bottom: 2rem;
+    }
+    .materia-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .info-block-title { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+    .info-block-text { font-size: 0.88rem; line-height: 1.75; color: var(--text2); font-weight: 300; }
+    .info-topics { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
+    .info-topic { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.06em; color: var(--text2); background: var(--bg3); border: 1px solid rgba(255,255,255,0.08); padding: 0.2rem 0.7rem; border-radius: 2px; }
+
+    /* VIDEO SECTION */
+    .materia-video { margin-bottom: 2.5rem; }
+    .materia-video-label { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); opacity:0.7; margin-bottom: 0.8rem; }
+    .video-container {
+      width: 100%; max-width: 820px; aspect-ratio: 16/9;
+      background: #000; border-radius: 4px; overflow: hidden;
+      border: 1px solid var(--card-border); position: relative;
+    }
+    .video-container video { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .video-placeholder {
+      width: 100%; height: 100%; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 0.6rem;
+      color: var(--text3); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .video-placeholder-icon { font-size: 2.5rem; opacity: 0.3; }
+    .video-err-msg { font-size: 0.72rem; color: var(--gold2); margin-top: 0.3rem; display: none; }
+
+    /* ENTRADAS */
+    .materia-entries-label { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text3); margin-bottom: 1rem; display: flex; align-items: center; justify-content: space-between; border-left: 2px solid var(--gold); padding-left: 0.6rem; opacity: 0.7; }
+    .entries-divider { width: 100%; height: 1px; background: rgba(0,0,0,0.07); margin-bottom: 1.5rem; }
+    .entries-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; margin-bottom: 1.2rem; }
+    .entries-grid.has-expanded { grid-template-columns: 1fr; }
+    .empty-state { font-size: 0.82rem; color: var(--text2); font-style: italic; padding: 0.8rem 0; }
+
+    /* ENTRY CARD */
+    .entry-card {
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: 3px; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .entry-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); border-color: rgba(0,0,0,0.15); }
+    .entry-card.expanded { display: flex; flex-direction: row; min-height: 320px; transform: none; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border-color: var(--gold); cursor: default; }
+    .entry-card.expanded .entry-body { flex: 1; overflow-y: auto; }
+    .entry-img { width: 100%; height: 160px; object-fit: cover; display: block; opacity: 0.85; }
+    .entry-img-placeholder { width: 100%; height: 140px; background: var(--bg2); display: flex; align-items: center; justify-content: center; font-size: 0.65rem; color: var(--text3); letter-spacing: 0.1em; text-transform: uppercase; }
+    .entry-body { padding: 1.1rem 1.3rem; }
+    .entry-meta { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; flex-wrap: wrap; }
+    .entry-date { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text3); }
+    .entry-author { font-size: 0.65rem; color: var(--text3); font-style: italic; }
+    .entry-author::before { content: '· '; }
+    .entry-card h3 { font-family: var(--font-h); font-size: 1rem; line-height: 1.3; color: var(--text); margin-bottom: 0.45rem; }
+    .entry-card p { font-size: 0.82rem; line-height: 1.7; color: var(--text2); font-weight: 300; }
+    .entry-tag { display: inline-block; font-size: 0.6rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; padding: 0.22rem 1.1rem 0.22rem 0.6rem; clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%); }
+    .entry-full-content { display: none; margin-top: 0.8rem; font-size: 0.85rem; line-height: 1.85; color: var(--text2); font-weight: 300; white-space: pre-wrap; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 0.8rem; }
+    .entry-card.expanded .entry-full-content { display: block; }
+    .btn-expand { display: inline-block; font-size: 0.62rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text2); background: transparent; border: 1px solid rgba(0,0,0,0.12); padding: 0.2rem 0.65rem; border-radius: 1px; cursor: pointer; transition: all 0.15s; }
+    .btn-expand:hover { border-color: var(--gold); color: var(--gold2); }
+    .btn-collapse { display: none; font-size: 0.62rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text2); background: transparent; border: 1px solid rgba(0,0,0,0.12); padding: 0.2rem 0.65rem; border-radius: 1px; cursor: pointer; transition: all 0.15s; }
+    .btn-collapse:hover { border-color: var(--gold); color: var(--gold2); }
+    .entry-card.expanded .btn-expand { display: none; }
+    .entry-card.expanded .btn-collapse { display: inline-block; }
+    .btn-delete { font-size: 0.6rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold2); background: transparent; border: 1px solid rgba(201,164,88,0.25); padding: 0.18rem 0.55rem; border-radius: 1px; cursor: pointer; transition: background 0.15s; }
+    .btn-delete:hover { background: rgba(201,164,88,0.10); }
+
+    /* VIDEO DENTRO DE TARJETA */
+    .entry-video-wrap { background: #000; overflow: hidden; flex-shrink: 0; }
+    .entry-card:not(.expanded) .entry-video-wrap { display: none; }
+    .entry-card.expanded .entry-video-wrap { width: 320px; min-height: 320px; display: flex; align-items: stretch; }
+    .yt-facade { width: 100%; min-height: 320px; position: relative; cursor: pointer; background: #000; display: flex; align-items: center; justify-content: center; }
+    .yt-facade img { width: 100%; height: 100%; object-fit: cover; position: absolute; top:0; left:0; right:0; bottom:0; opacity: .8; transition: opacity .2s; }
+    .yt-facade:hover img { opacity: 1; }
+    .yt-play-btn { position: relative; z-index: 1; width: 54px; height: 38px; background: var(--gold); border-radius: 8px; display: flex; align-items: center; justify-content: center; transition: transform .15s, background .15s; box-shadow: 0 2px 16px rgba(0,0,0,.7); }
+    .yt-facade:hover .yt-play-btn { transform: scale(1.1); background: var(--gold2); }
+    .yt-play-btn svg { width: 16px; height: 16px; fill: #fff; margin-left: 3px; }
+    .yt-facade iframe { position: absolute; top:0; left:0; right:0; bottom:0; width: 100%; height: 100%; border: none; }
+
+    /* ADD ENTRY */
+    .add-entry { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 1.2rem; border: 1px solid rgba(201,164,88,0.3); background: transparent; font-family: var(--font-b); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); cursor: pointer; transition: all 0.2s; border-radius: 2px; }
+    .add-entry:hover { background: rgba(201,164,88,0.10); border-color: var(--gold2); }
+
+    /* ── TAG SELECTOR ────────────────────────────── */
+    .tag-selector { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.3rem; }
+    .tag-option { display: inline-flex; align-items: center; font-size: 0.6rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; padding: 0.25rem 1.1rem 0.25rem 0.6rem; clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%); cursor: pointer; opacity: 0.5; transition: opacity 0.15s, transform 0.15s; user-select: none; }
+    .tag-option:hover { opacity: 0.8; transform: translateX(2px); }
+    .tag-option.selected { opacity: 1; transform: translateX(3px); }
+    .tag-create-row { display: flex; gap: 0.5rem; align-items: center; margin-top: 0.6rem; flex-wrap: wrap; }
+    .tag-create-row input[type="text"] { flex: 1; min-width: 100px; font-family: var(--font-b); font-size: 0.82rem; border: 1px solid rgba(0,0,0,0.12); border-radius: 2px; padding: 0.38rem 0.6rem; color: var(--text); background: var(--bg); outline: none; }
+    .tag-create-row input[type="text"]:focus { border-color: var(--gold); }
+    .tag-color-picker { width: 30px; height: 30px; border: 1px solid rgba(255,255,255,0.1); border-radius: 2px; cursor: pointer; padding: 2px; background: none; }
+    .btn-tag-add { font-family: var(--font-b); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; background: var(--gold); border: none; border-radius: 2px; padding: 0.4rem 0.85rem; cursor: pointer; transition: background 0.15s; white-space: nowrap; }
+    .btn-tag-add:hover { background: var(--gold2); }
+
+    /* ── MODAL ───────────────────────────────────── */
+    .modal-overlay { position: fixed; top:0; left:0; right:0; bottom:0; z-index: 300; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.25s; padding: 1rem; }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal { background: #fff; border: 1px solid rgba(255,255,255,0.08); border-radius: 4px; width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; transform: translateY(16px); transition: transform 0.25s; box-shadow: 0 32px 80px rgba(0,0,0,0.6); }
+    .modal-overlay.open .modal { transform: translateY(0); }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; padding: 1.3rem 1.8rem 1rem; border-bottom: 1px solid rgba(0,0,0,0.08); }
+    .modal-header h3 { font-family: var(--font-h); font-size: 1.2rem; color: var(--text); }
+    .modal-subject-tag { font-size: 0.62rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold2); border: 1px solid rgba(201,164,88,0.25); padding: 0.18rem 0.65rem; border-radius: 1px; }
+    .modal-close { background: none; border: none; font-size: 1.4rem; color: var(--text2); cursor: pointer; line-height: 1; padding: 0 0.2rem; }
+    .modal-close:hover { color: var(--text); }
+    .modal-body { padding: 1.3rem 1.8rem 0.5rem; display: flex; flex-direction: column; gap: 1rem; }
+    .field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .field label { font-size: 0.67rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text3); }
+    .field input, .field textarea { font-family: var(--font-b); font-size: 0.88rem; color: var(--text); border: 1px solid rgba(0,0,0,0.12); border-radius: 2px; padding: 0.6rem 0.8rem; background: var(--bg); transition: border-color 0.15s; outline: none; width: 100%; }
+    .field input:focus, .field textarea:focus { border-color: var(--gold); }
+    .field textarea { resize: vertical; min-height: 85px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    #img-preview { width: 100%; max-height: 150px; object-fit: cover; border-radius: 2px; display: none; border: 1px solid rgba(255,255,255,0.07); margin-top: 0.4rem; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 0.7rem; padding: 1.1rem 1.8rem 1.5rem; }
+    .btn-cancel { padding: 0.55rem 1.1rem; border: 1px solid rgba(0,0,0,0.15); background: transparent; font-family: var(--font-b); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text3); cursor: pointer; border-radius: 2px; transition: border-color 0.15s; }
+    .btn-cancel:hover { border-color: rgba(255,255,255,0.2); color: var(--text); }
+    .btn-submit { padding: 0.55rem 1.3rem; border: 1px solid rgba(201,164,88,0.4); background: var(--gold); font-family: var(--font-b); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #fff; cursor: pointer; border-radius: 2px; transition: background 0.15s; }
+    .btn-submit:hover { background: var(--gold2); border-color: var(--gold2); }
+
+    /* ── SECCIÓN Q&A ─────────────────────────────── */
+    .qa-section { max-width: 1440px; margin: 0 auto; padding: 3rem 5% 5rem; }
+    .qa-header { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 2rem; }
+    .qa-title { font-family: var(--font-h); font-size: 1.8rem; color: var(--text); }
+    .qa-subtitle { font-size: 0.72rem; color: var(--text2); letter-spacing: 0.08em; }
+    .qa-divider { width: 100%; height: 1px; background: rgba(255,255,255,0.06); margin-bottom: 2rem; }
+
+    /* Hilo */
+    .qa-thread { background: #fff; border: 1px solid var(--card-border); border-radius: 4px; margin-bottom: 1rem; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
+    .qa-thread-header { padding: 1.1rem 1.4rem; cursor: pointer; display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; transition: background 0.15s; }
+    .qa-thread-header:hover { background: rgba(0,0,0,0.02); }
+    .qa-thread-q { font-size: 0.95rem; font-weight: 500; color: var(--text); line-height: 1.4; }
+    .qa-thread-meta { font-size: 0.65rem; color: var(--text3); margin-top: 0.3rem; }
+    .qa-thread-badge { font-size: 0.6rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold2); border: 1px solid rgba(201,164,88,0.25); padding: 0.15rem 0.5rem; border-radius: 1px; white-space: nowrap; flex-shrink: 0; }
+    .qa-replies { display: none; border-top: 1px solid rgba(0,0,0,0.06); }
+    .qa-thread.open .qa-replies { display: block; }
+    .qa-reply { padding: 0.9rem 1.4rem 0.9rem 2.5rem; border-bottom: 1px solid rgba(0,0,0,0.05); }
+    .qa-reply:last-child { border-bottom: none; }
+    .qa-reply-text { font-size: 0.85rem; color: var(--text2); line-height: 1.65; font-weight: 300; }
+    .qa-reply-meta { font-size: 0.63rem; color: var(--text3); margin-top: 0.3rem; }
+
+    /* Formulario Q&A */
+    .qa-form { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 4px; padding: 1.4rem; margin-bottom: 2rem; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+    .qa-form-title { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+    .qa-input { width: 100%; font-family: var(--font-b); font-size: 0.88rem; color: var(--text); border: 1px solid rgba(0,0,0,0.1); border-radius: 2px; padding: 0.6rem 0.8rem; background: #fff; outline: none; margin-bottom: 0.7rem; }
+    .qa-input:focus { border-color: var(--gold); }
+    .qa-input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; margin-bottom: 0.7rem; }
+    .qa-btn { padding: 0.55rem 1.2rem; border: 1px solid rgba(201,164,88,0.4); background: var(--gold); font-family: var(--font-b); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; cursor: pointer; border-radius: 2px; transition: background 0.15s; }
+    .qa-btn:hover { background: var(--gold2); }
+
+    /* Reply form inside thread */
+    .qa-reply-form { padding: 0.8rem 1.4rem 0.8rem 2.5rem; background: rgba(0,0,0,0.02); border-top: 1px solid rgba(0,0,0,0.05); display: flex; gap: 0.6rem; align-items: flex-start; }
+    .qa-reply-input { flex: 1; font-family: var(--font-b); font-size: 0.82rem; color: var(--text); border: 1px solid rgba(0,0,0,0.1); border-radius: 2px; padding: 0.5rem 0.7rem; background: #fff; outline: none; resize: none; min-height: 60px; }
+    .qa-reply-input:focus { border-color: var(--gold); }
+    .qa-reply-name { width: 130px; font-family: var(--font-b); font-size: 0.82rem; color: var(--text); border: 1px solid rgba(0,0,0,0.1); border-radius: 2px; padding: 0.5rem 0.7rem; background: #fff; outline: none; flex-shrink: 0; }
+    .qa-reply-name:focus { border-color: var(--gold); }
+    .qa-reply-col { display: flex; flex-direction: column; gap: 0.4rem; flex: 1; }
+    .qa-reply-btn { padding: 0.42rem 0.9rem; border: 1px solid rgba(201,164,88,0.35); background: transparent; font-family: var(--font-b); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold2); cursor: pointer; border-radius: 2px; transition: all 0.15s; align-self: flex-start; }
+    .qa-reply-btn:hover { background: rgba(201,164,88,0.10); }
+    .qa-empty { font-size: 0.8rem; color: var(--text3); font-style: italic; text-align: center; padding: 2rem 1rem; }
+
+    /* ── FOOTER ──────────────────────────────────── */
+    footer { background: #050303; border-top: 1px solid var(--gold); }
+    .footer-inner { max-width: 1440px; margin: 0 auto; padding: 2.5rem 5%; display: flex; flex-direction: column; gap: 1.5rem; }
+    .footer-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 1.2rem; }
+    .footer-brand { font-family: var(--font-h); font-size: 1rem; color: #f0ede8; }
+    .footer-school { font-size: 0.68rem; color: #6a6560; letter-spacing: 0.06em; }
+    .footer-teacher { font-size: 0.72rem; color: #6a6560; }
+    .footer-teacher span { color: #9a9288; }
+    .team-label { font-size: 0.6rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #5a5550; margin-bottom: 0.9rem; }
+    .team-list { display: flex; flex-wrap: wrap; gap: 1.2rem; }
+    .team-member { display: flex; align-items: center; gap: 0.55rem; }
+    .team-avatar { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; flex-shrink: 0; }
+    .team-name { font-size: 0.78rem; font-weight: 500; color: #d8d0c8; line-height: 1.2; }
+    .team-role { font-size: 0.65rem; color: var(--text3); }
+    .footer-copy { font-size: 0.62rem; color: #4a4540; letter-spacing: 0.06em; }
+
+    /* ── RESPONSIVE ──────────────────────────────── */
+    @media (max-width: 700px) {
+      nav { padding: 0 1.5rem; }
+      .main { padding: 3rem 4% 2rem; }
+      .acc-panel-inner { padding-left: 1rem; }
+      .acc-title { font-size: 1.1rem; }
+      .materia-info-grid { grid-template-columns: 1fr; }
+      .field-row { grid-template-columns: 1fr; }
+      .modal-body, .modal-header, .modal-footer { padding-left: 1.2rem; padding-right: 1.2rem; }
+      .entry-card.expanded { flex-direction: column; }
+      .entry-card.expanded .entry-video-wrap { width: 100%; min-height: 200px; }
+      .qa-input-row { grid-template-columns: 1fr; }
+      .qa-reply-form { flex-direction: column; }
+      .qa-reply-name { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ MODAL NUEVA ENTRADA ══════════════════════════ -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Nueva entrada</h3>
+      <div style="display:flex;align-items:center;gap:0.8rem;">
+        <span class="modal-subject-tag" id="modal-subject-tag">—</span>
+        <button class="modal-close" id="modal-close">×</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="field-row">
+        <div class="field"><label>Título</label><input type="text" id="f-title" placeholder="Título de la entrada"/></div>
+        <div class="field"><label>Fecha</label><input type="date" id="f-date"/></div>
+      </div>
+      <div class="field"><label>Autor</label><input type="text" id="f-author" placeholder="Tu nombre"/></div>
+      <div class="field" style="grid-column:1/-1;">
+        <label>Etiqueta</label>
+        <div class="tag-selector" id="tag-selector"></div>
+        <div class="tag-create-row">
+          <input type="text" id="new-tag-name" placeholder="Nueva etiqueta…" maxlength="24"/>
+          <input type="color" id="new-tag-color" class="tag-color-picker" value="#8b0000" title="Color"/>
+          <button class="btn-tag-add" id="btn-tag-add" type="button">+ Crear</button>
+        </div>
+      </div>
+      <div class="field"><label>Resumen</label><textarea id="f-summary" placeholder="Describe de qué trata…"></textarea></div>
+      <div class="field"><label>Contenido completo <span style="color:var(--text3);font-weight:400;text-transform:none;letter-spacing:0">(opcional · visible al expandir)</span></label><textarea id="f-content" style="min-height:120px;" placeholder="Escribe el texto completo…"></textarea></div>
+      <div class="field"><label>Video <span style="color:var(--text3);font-weight:400;text-transform:none;letter-spacing:0">(nombre de archivo .mp4 o link YouTube)</span></label><input type="text" id="f-video" placeholder="video.mp4  ó  https://youtube.com/watch?v=…"/></div>
+      <div class="field"><label>Imagen (opcional)</label><input type="file" id="f-image" accept="image/*"/><img id="img-preview" alt="Vista previa"/></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" id="btn-cancel">Cancelar</button>
+      <button class="btn-submit" id="btn-submit">Publicar entrada</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ NAV ═══════════════════════════════════════════ -->
+<nav>
+  <a href="#hero" class="logo">Proyecto Aula</a>
+  <span class="nav-right">CECyT 2 · 9 materias</span>
+</nav>
+<div id="progress-bar"></div>
+
+<!-- ══ HERO ══════════════════════════════════════════ -->
+<section class="hero" id="hero">
+  <p class="hero-label">Blog Digital</p>
+  <p class="hero-school">CECyT No. 2 &ldquo;Miguel Bernard Perales&rdquo; &middot; IPN</p>
+  <div class="hero-line"></div>
+  <h1>Proyecto <em>Aula</em></h1>
+  <p style="font-size:0.95rem;font-weight:400;letter-spacing:0.04em;color:#c9a458;margin-bottom:1.1rem;text-transform:uppercase;font-family:var(--font-h);font-style:italic;">Hábitos de estudio para el éxito escolar</p>
+  <p class="hero-desc">Nueve materias, un solo lugar. Entradas escritas por el equipo y el salón 2IV13 sobre lo que aprendemos cada día.</p>
+</section>
+
+<!-- ══ ACORDEÓN ═══════════════════════════════════════ -->
+<main class="main">
+  <p class="section-label">Unidades de aprendizaje</p>
+  <div class="accordion" id="accordion">
+
+    <!-- Materia 1 -->
+    <div class="acc-item" data-m="1" data-materia="materia1" data-name="Geometría y Trigonometría">
+      <button class="acc-btn" aria-expanded="false">
+        <div class="acc-btn-left"><span class="acc-num">01</span><span class="acc-color-dot dot-1"></span><div><div class="acc-title">Geometría y Trigonometría</div><div class="acc-subtitle">Formas, ángulos y la belleza de las matemáticas</div></div></div>
+        <div class="acc-btn-right"><span class="acc-count" id="count-materia1">0 entradas</span><span class="acc-arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+      </button>
+      <div class="acc-panel"><div class="acc-panel-inner">
+        <div class="materia-info" style="background:#fff;">
+          <div class="materia-info-grid">
+            <div><p class="info-block-title">Descripción</p><p class="info-block-text" id="desc-materia1">Bienvenido a este apartado del blog dedicado a la materia de Geometría y Trigonometría. Aquí se presentan los hábitos de estudio, los principales temas del semestre enfocados en las razones trigonométricas y sus aplicaciones, además de los productos y trabajos realizados.</p></div>
+            <div><p class="info-block-title">Temas principales</p><div class="info-topics" id="topics-materia1"><span class="info-topic">Razones Trigonométricas</span><span class="info-topic">Razones Recíprocas</span><span class="info-topic">Seno · Coseno · Tangente</span><span class="info-topic">Cosecante · Secante · Cotangente</span><span class="info-topic">Aplicaciones</span></div></div>
+          </div>
+        </div>
+        <div class="materia-video"><p class="materia-video-label">Video del equipo</p><div class="video-container" id="vc-materia1"><div class="video-placeholder"><span class="video-placeholder-icon">▶</span><span>Video pendiente</span></div></div></div>
+
+        <div class="materia-info" style="margin-bottom:2rem;">
+          <p class="info-block-title" style="margin-bottom:1.2rem;">Hábitos para desarrollar el aprendizaje</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0.8rem;margin-bottom:1.8rem;">
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;">
+              <div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Práctica constante</div>
+              <div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Resolver ejercicios frecuentemente ayuda a comprender mejor los procedimientos y conceptos matemáticos.</div>
+            </div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;">
+              <div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Análisis de problemas</div>
+              <div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Interpretar correctamente los datos permite elegir la fórmula adecuada para cada situación.</div>
+            </div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;">
+              <div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Organización de procedimientos</div>
+              <div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Realizar los ejercicios paso a paso facilita la comprensión y evita errores en los cálculos.</div>
+            </div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;">
+              <div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Repaso de fórmulas</div>
+              <div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Memorizar y comprender las fórmulas trigonométricas ayuda a aplicarlas correctamente.</div>
+            </div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;">
+              <div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Participación en clase</div>
+              <div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Resolver dudas y realizar ejercicios fortalece el aprendizaje de los temas vistos.</div>
+            </div>
+          </div>
+
+          <p class="info-block-title" style="margin-bottom:1.2rem;">Temas del semestre</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0.8rem;margin-bottom:1.8rem;">
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;">
+              <div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">01 · Razones Trigonométricas</div>
+              <div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Relaciones entre lados y ángulos</div>
+              <div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Seno · Coseno · Tangente · Cateto opuesto · Cateto adyacente · Hipotenusa.</div>
+            </div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;">
+              <div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">02 · Razones Trigonométricas Recíprocas</div>
+              <div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Inversas del seno, coseno y tangente</div>
+              <div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Cosecante · Secante · Cotangente · Relaciones trigonométricas.</div>
+            </div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;">
+              <div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">03 · Aplicaciones de la Trigonometría</div>
+              <div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Usos prácticos en situaciones reales</div>
+              <div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Alturas · Distancias · Ángulos de elevación · Ángulos de depresión · Resolución de problemas.</div>
+            </div>
+          </div>
+
+          <p class="info-block-title" style="margin-bottom:1rem;">Productos y trabajos realizados</p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
+            <div class="info-topic">Ejercicios en clase</div>
+            <div class="info-topic">Proyecto Aula</div>
+          </div>
+        </div>
+        <div class="entries-divider"></div>
+        <div class="materia-entries-label"><span>Entradas del blog</span></div>
+        <div class="entries-grid" id="grid-materia1"><p class="empty-state">Aún no hay entradas.</p></div>
+        <button class="add-entry" data-materia="materia1" data-name="Geometría y Trigonometría">+ Nueva entrada</button>
+      </div></div>
+    </div>
+
+    <!-- Materia 2 -->
+    <div class="acc-item" data-m="2" data-materia="materia2" data-name="Filosofía II">
+      <button class="acc-btn" aria-expanded="false">
+        <div class="acc-btn-left"><span class="acc-num">02</span><span class="acc-color-dot dot-2"></span><div><div class="acc-title">Filosofía II</div><div class="acc-subtitle">Pensamiento crítico y grandes preguntas</div></div></div>
+        <div class="acc-btn-right"><span class="acc-count" id="count-materia2">0 entradas</span><span class="acc-arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+      </button>
+      <div class="acc-panel"><div class="acc-panel-inner">
+        <div class="materia-info" style="background:#fff;">
+          <div class="materia-info-grid">
+            <div><p class="info-block-title">Descripción</p><p class="info-block-text" id="desc-materia2">Bienvenido a este apartado dedicado a Filosofía II. Aquí se presentan los temas del semestre enfocados en la lógica formal, la lógica proposicional y la argumentación, junto con los trabajos y actividades realizadas.</p></div>
+            <div><p class="info-block-title">Temas principales</p><div class="info-topics" id="topics-materia2"><span class="info-topic">Lógica Formal</span><span class="info-topic">Lógica Proposicional</span><span class="info-topic">Razonamiento</span><span class="info-topic">Argumentación</span><span class="info-topic">Falacias</span></div></div>
+          </div>
+        </div>
+        <div class="materia-video"><p class="materia-video-label">Video del equipo</p><div class="video-container" id="vc-materia2"><div class="video-placeholder"><span class="video-placeholder-icon">▶</span><span>Video pendiente</span></div></div></div>
+        <div class="materia-info" style="background:#fff;margin-bottom:2rem;">
+          <p class="info-block-title" style="margin-bottom:1.2rem;">Hábitos para desarrollar el aprendizaje</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0.8rem;margin-bottom:1.8rem;">
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Lectura y análisis</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">La lectura constante ayuda a comprender conceptos filosóficos y desarrollar una mejor capacidad de reflexión.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Pensamiento crítico</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Analizar diferentes ideas y argumentos permite formar opiniones fundamentadas.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Participación en clase</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Expresar opiniones y escuchar las de los demás favorece el aprendizaje y el intercambio de ideas.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Práctica de ejercicios</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Resolver actividades de lógica ayuda a comprender mejor los razonamientos y las proposiciones.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Organización de apuntes</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Mantener los apuntes ordenados facilita el repaso de los temas vistos durante el semestre.</div></div>
+          </div>
+          <p class="info-block-title" style="margin-bottom:1.2rem;">Temas del semestre</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0.8rem;margin-bottom:1.8rem;">
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">01 · Elementos Básicos de la Lógica Formal</div><div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Estructura y validez del pensamiento</div><div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Objetivo de la lógica · Ley de identidad · Ley de contradicción · Ley del tercero excluido · Pensamiento.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">02 · Lógica Proposicional</div><div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Proposiciones y sus relaciones</div><div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Juicio · Proposición · Tipos de proposiciones · Leyes de oposición.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">03 · Razonamiento y Argumentación</div><div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Construcción de argumentos sólidos</div><div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Razonamiento · Inferencia · Silogismo · Falacia · Argumentación.</div></div>
+          </div>
+          <p class="info-block-title" style="margin-bottom:1rem;">Productos y trabajos realizados</p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;"><div class="info-topic">Libro de trabajo</div><div class="info-topic">Actividades de clase</div><div class="info-topic">Ejercicios de lógica</div><div class="info-topic">Análisis de proposiciones</div></div>
+        </div>
+
+        <div class="materia-info" style="background:#fff;margin-bottom:2rem;">
+          <p class="info-block-title" style="margin-bottom:1.2rem;">Hábitos para desarrollar el aprendizaje</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0.8rem;margin-bottom:1.8rem;">
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Lectura y análisis</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">La lectura constante ayuda a comprender conceptos filosóficos y desarrollar reflexión.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Pensamiento crítico</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Analizar diferentes ideas y argumentos permite formar opiniones fundamentadas.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Participación en clase</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Expresar opiniones y escuchar las de los demás favorece el intercambio de ideas.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Práctica de ejercicios</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Resolver actividades de lógica ayuda a comprender mejor los razonamientos y proposiciones.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Organización de apuntes</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Mantener los apuntes ordenados facilita el repaso de los temas vistos.</div></div>
+          </div>
+          <p class="info-block-title" style="margin-bottom:1.2rem;">Temas del semestre</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0.8rem;margin-bottom:1.8rem;">
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">01 · Elementos Básicos de la Lógica Formal</div><div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Estructura y validez del pensamiento</div><div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Objetivo de la lógica · Leyes de identidad, contradicción y tercero excluido · Pensamiento.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">02 · Lógica Proposicional</div><div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Proposiciones y sus relaciones</div><div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Juicio · Proposición · Tipos de proposiciones · Leyes de oposición.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">03 · Razonamiento y Argumentación</div><div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Construir argumentos sólidos</div><div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Razonamiento · Inferencia · Silogismo · Falacia · Argumentación.</div></div>
+          </div>
+          <p class="info-block-title" style="margin-bottom:1rem;">Productos y trabajos realizados</p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
+            <div class="info-topic">Libro de trabajo</div><div class="info-topic">Actividades de clase</div>
+          </div>
+        </div>
+        <div class="entries-divider"></div>
+        <div class="materia-entries-label"><span>Entradas del blog</span></div>
+        <div class="entries-grid" id="grid-materia2"><p class="empty-state">Aún no hay entradas.</p></div>
+        <button class="add-entry" data-materia="materia2" data-name="Filosofía II">+ Nueva entrada</button>
+      </div></div>
+    </div>
+
+    <!-- Materia 3 -->
+    <div class="acc-item" data-m="3" data-materia="materia3" data-name="Computación Básica II">
+      <button class="acc-btn" aria-expanded="false">
+        <div class="acc-btn-left"><span class="acc-num">03</span><span class="acc-color-dot dot-3"></span><div><div class="acc-title">Computación Básica II</div><div class="acc-subtitle">Tecnología, herramientas y habilidades digitales</div></div></div>
+        <div class="acc-btn-right"><span class="acc-count" id="count-materia3">0 entradas</span><span class="acc-arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+      </button>
+      <div class="acc-panel"><div class="acc-panel-inner">
+        <div class="materia-info" style="background:#fff;">
+          <div class="materia-info-grid">
+            <div><p class="info-block-title">Descripción</p><p class="info-block-text" id="desc-materia3">Bienvenido a este apartado dedicado a Computación Básica II. Aquí se presentan los temas del semestre enfocados en Excel y la creación de páginas web con HTML en el Bloc de notas, junto con los trabajos y actividades realizadas.</p></div>
+            <div><p class="info-block-title">Temas principales</p><div class="info-topics" id="topics-materia3"><span class="info-topic">Entorno de Excel</span><span class="info-topic">Fórmulas Excel</span><span class="info-topic">HTML básico</span><span class="info-topic">Creación de blogs</span><span class="info-topic">Páginas web</span></div></div>
+          </div>
+        </div>
+        <div class="materia-video"><p class="materia-video-label">Video del equipo</p><div class="video-container" id="vc-materia3"><div class="video-placeholder"><span class="video-placeholder-icon">▶</span><span>Video pendiente</span></div></div></div>
+        <div class="materia-info" style="background:#fff;margin-bottom:2rem;">
+          <div style="font-size:.7rem;color:var(--text3);margin-bottom:1.2rem;font-style:italic;">Prof. Ivonne Barajas Martínez</div>
+          <p class="info-block-title" style="margin-bottom:1.2rem;">Hábitos para desarrollar el aprendizaje</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0.8rem;margin-bottom:1.8rem;">
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Práctica constante</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Realizar ejercicios frecuentes permite dominar las herramientas y funciones aprendidas en clase.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Organización de archivos</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Mantener carpetas y documentos ordenados facilita el trabajo y la localización de información.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Atención a los procedimientos</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Seguir correctamente los pasos ayuda a evitar errores y obtener mejores resultados.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Resolución de ejercicios</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Practicar con Excel y HTML fortalece los conocimientos adquiridos en clase.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Aprendizaje autónomo</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Explorar nuevas funciones y herramientas permite ampliar las habilidades tecnológicas.</div></div>
+          </div>
+          <p class="info-block-title" style="margin-bottom:1.2rem;">Temas del semestre</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0.8rem;margin-bottom:1.8rem;">
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">01 · Entorno de Excel</div><div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Organización y análisis de información</div><div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Filas · Columnas · Celdas · Hojas de cálculo · Barra de herramientas.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">02 · Fórmulas en Excel</div><div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Cálculos rápidos y precisos</div><div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">SUMA · PROMEDIO · MAX · MIN · Operaciones básicas.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">03 · Creación de Blogs con Bloc de notas</div><div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Páginas web con HTML básico</div><div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">HTML · Etiquetas · Títulos · Párrafos · Imágenes · Hipervínculos · Estructura básica.</div></div>
+          </div>
+          <p class="info-block-title" style="margin-bottom:1rem;">Productos y trabajos realizados</p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;"><div class="info-topic">Libro de trabajo</div><div class="info-topic">Prácticas en computadora</div><div class="info-topic">Proyecto Aula</div></div>
+        </div>
+
+        <div class="materia-info" style="background:#fff;margin-bottom:2rem;">
+          <p style="font-size:.65rem;color:var(--text3);letter-spacing:.08em;margin-bottom:1.2rem;">Profesora: <strong style="color:var(--text2);">Ivonne Barajas Martínez</strong></p>
+          <p class="info-block-title" style="margin-bottom:1.2rem;">Hábitos para desarrollar el aprendizaje</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0.8rem;margin-bottom:1.8rem;">
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Práctica constante</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Realizar ejercicios frecuentes permite dominar las herramientas y funciones aprendidas.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Organización de archivos</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Mantener carpetas y documentos ordenados facilita el trabajo y localización de información.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Atención a los procedimientos</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Seguir correctamente los pasos ayuda a evitar errores y obtener mejores resultados.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Resolución de ejercicios</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Practicar con actividades de Excel y HTML fortalece los conocimientos adquiridos.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Aprendizaje autónomo</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Explorar nuevas funciones y herramientas permite ampliar las habilidades tecnológicas.</div></div>
+          </div>
+          <p class="info-block-title" style="margin-bottom:1.2rem;">Temas del semestre</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0.8rem;margin-bottom:1.8rem;">
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">01 · Entorno de Excel</div><div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Organizar y analizar información</div><div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Filas · Columnas · Celdas · Hojas de cálculo · Barra de herramientas.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">02 · Fórmulas en Excel</div><div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Cálculos rápidos y precisos</div><div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">SUMA · PROMEDIO · MAX · MIN · Operaciones básicas.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">03 · Creación de Blogs con Bloc de notas</div><div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Páginas web con código básico</div><div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">HTML · Etiquetas · Títulos · Párrafos · Imágenes · Hipervínculos · Estructura básica.</div></div>
+          </div>
+          <p class="info-block-title" style="margin-bottom:1rem;">Productos y trabajos realizados</p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
+            <div class="info-topic">Libro de trabajo</div><div class="info-topic">Prácticas en computadora</div><div class="info-topic">Proyecto Aula</div>
+          </div>
+        </div>
+        <div class="entries-divider"></div>
+        <div class="materia-entries-label"><span>Entradas del blog</span></div>
+        <div class="entries-grid" id="grid-materia3"><p class="empty-state">Aún no hay entradas.</p></div>
+        <button class="add-entry" data-materia="materia3" data-name="Computación Básica II">+ Nueva entrada</button>
+      </div></div>
+    </div>
+
+    <!-- Materia 4 -->
+    <div class="acc-item" data-m="4" data-materia="materia4" data-name="Inglés II">
+      <button class="acc-btn" aria-expanded="false">
+        <div class="acc-btn-left"><span class="acc-num">04</span><span class="acc-color-dot dot-4"></span><div><div class="acc-title">Inglés II</div><div class="acc-subtitle">Language, communication and expression</div></div></div>
+        <div class="acc-btn-right"><span class="acc-count" id="count-materia4">0 entradas</span><span class="acc-arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+      </button>
+      <div class="acc-panel"><div class="acc-panel-inner">
+        <div class="materia-info" style="background:#fff;">
+          <div class="materia-info-grid">
+            <div><p class="info-block-title">Descripción</p><p class="info-block-text" id="desc-materia4">Bienvenido a este apartado del blog dedicado a la materia de Inglés II. Aquí se presentan los principales hábitos de estudio, los temas trabajados durante el semestre y las actividades y trabajos realizados en el curso.</p></div>
+            <div><p class="info-block-title">Temas principales</p><div class="info-topics" id="topics-materia4"><span class="info-topic">Verb To Be</span><span class="info-topic">Present Simple</span><span class="info-topic">Present Continuous</span><span class="info-topic">Past Simple</span><span class="info-topic">Vocabulario</span><span class="info-topic">Comprensión Lectora</span></div></div>
+          </div>
+        </div>
+        <div class="materia-video"><p class="materia-video-label">Video del equipo</p><div class="video-container" id="vc-materia4"><div class="video-placeholder"><span class="video-placeholder-icon">▶</span><span>Video pendiente</span></div></div></div>
+
+        <!-- INFO EXTENDIDA INGLÉS II -->
+        <div class="materia-info" style="margin-bottom:2rem;">
+          <p class="info-block-title" style="margin-bottom:1.2rem;">Hábitos para desarrollar el aprendizaje</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0.8rem;margin-bottom:1.8rem;">
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;">
+              <div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Lectura constante</div>
+              <div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Leer textos sencillos en inglés ayuda a mejorar la comprensión y ampliar el vocabulario.</div>
+            </div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;">
+              <div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Práctica diaria</div>
+              <div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Utilizar palabras y expresiones en inglés con frecuencia fortalece el aprendizaje.</div>
+            </div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;">
+              <div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Escucha activa</div>
+              <div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Escuchar canciones, videos o conversaciones en inglés mejora la pronunciación y comprensión.</div>
+            </div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;">
+              <div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Repaso de vocabulario</div>
+              <div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Aprender y practicar nuevas palabras facilita la comunicación en el idioma.</div>
+            </div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;">
+              <div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Participación en clase</div>
+              <div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Realizar actividades y ejercicios contribuye al desarrollo de las habilidades lingüísticas.</div>
+            </div>
+          </div>
+
+          <p class="info-block-title" style="margin-bottom:1.2rem;">Temas del semestre</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0.8rem;margin-bottom:1.8rem;">
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;">
+              <div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">01 · Verbo To Be</div>
+              <div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Base para construir oraciones en inglés</div>
+              <div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Am · Is · Are · Pronombres personales · Formas afirmativa, negativa e interrogativa.</div>
+            </div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;">
+              <div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">02 · Present Simple</div>
+              <div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Hábitos y hechos generales</div>
+              <div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Do · Does · Rutinas diarias · Hábitos · Preguntas y respuestas.</div>
+            </div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;">
+              <div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">03 · Present Continuous</div>
+              <div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Acciones en progreso</div>
+              <div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Am · Is · Are + verbo -ing · Acciones que ocurren en el momento.</div>
+            </div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;">
+              <div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">04 · Pasado Simple</div>
+              <div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Acciones y experiencias del pasado</div>
+              <div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Verbos regulares e irregulares · Did · Formas afirmativa, negativa e interrogativa.</div>
+            </div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;">
+              <div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">05 · Vocabulario y Comprensión Lectora</div>
+              <div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Comunicación y comprensión del idioma</div>
+              <div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Saludos · Números · Colores · Familia · Actividades cotidianas · Comprensión de textos.</div>
+            </div>
+          </div>
+
+          <p class="info-block-title" style="margin-bottom:1rem;">Productos y trabajos realizados</p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
+            <div class="info-topic">Libro de trabajo</div>
+            <div class="info-topic">Apuntes</div>
+            <div class="info-topic">Helbling e-zone</div>
+            <div class="info-topic">Ejercicios de gramática</div>
+            <div class="info-topic">Actividades de lectura</div>
+          </div>
+        </div>
+        <div class="entries-divider"></div>
+        <div class="materia-entries-label"><span>Entradas del blog</span></div>
+        <div class="entries-grid" id="grid-materia4"><p class="empty-state">Aún no hay entradas.</p></div>
+        <button class="add-entry" data-materia="materia4" data-name="Inglés II">+ Nueva entrada</button>
+      </div></div>
+    </div>
+
+    <!-- Materia 5 -->
+    <div class="acc-item" data-m="5" data-materia="materia5" data-name="Expresión Oral y Escrita II">
+      <button class="acc-btn" aria-expanded="false">
+        <div class="acc-btn-left"><span class="acc-num">05</span><span class="acc-color-dot dot-5"></span><div><div class="acc-title">Expresión Oral y Escrita II</div><div class="acc-subtitle">La palabra como herramienta de comunicación</div></div></div>
+        <div class="acc-btn-right"><span class="acc-count" id="count-materia5">0 entradas</span><span class="acc-arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+      </button>
+      <div class="acc-panel"><div class="acc-panel-inner">
+        <div class="materia-info" style="background:#fff;">
+          <div class="materia-info-grid">
+            <div><p class="info-block-title">Descripción</p><p class="info-block-text" id="desc-materia5">Apartado del blog dedicado a los temas aprendidos en Expresión Oral y Escrita II. Aquí encontrarás información sobre la importancia de la comunicación, hábitos de estudio, las reglas ortográficas, las formas de expresión oral y los trabajos realizados durante el semestre.</p></div>
+            <div><p class="info-block-title">Temas principales</p><div class="info-topics" id="topics-materia5"><span class="info-topic">Valores de la Palabra</span><span class="info-topic">Reglas Ortográficas</span><span class="info-topic">Expresión Oral</span><span class="info-topic">Expresión Escrita</span></div></div>
+          </div>
+        </div>
+        <div class="materia-video"><p class="materia-video-label">Video del equipo</p><div class="video-container" id="vc-materia5"><div class="video-placeholder"><span class="video-placeholder-icon">▶</span><span>Video pendiente</span></div></div></div>
+        <div class="materia-info" style="background:#fff;margin-bottom:2rem;">
+          <p class="info-block-title" style="margin-bottom:1.2rem;">Hábitos para mejorar la expresión oral y escrita</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0.8rem;margin-bottom:1.8rem;">
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Leer diariamente</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Ayuda a ampliar el vocabulario y mejorar la comprensión lectora.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Practicar la escritura</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Realizar resúmenes, opiniones y ejercicios de redacción fortalece la expresión escrita.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Revisar la ortografía</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Corregir errores de acentuación, puntuación y gramática antes de entregar cualquier trabajo.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Participar en clase</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Favorece la seguridad al hablar y mejora la capacidad de comunicación.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Organizar las ideas</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Elaborar esquemas o borradores antes de hablar o escribir permite expresarse con mayor claridad.</div></div>
+          </div>
+          <p class="info-block-title" style="margin-bottom:1.2rem;">Temas del semestre</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0.8rem;margin-bottom:1.8rem;">
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">01 · Valores de la Palabra</div><div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">La ética detrás de comunicarnos</div><div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Respeto · Honestidad · Empatía · Tolerancia · Responsabilidad.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">02 · Reglas Ortográficas</div><div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Escritura correcta y clara</div><div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Uso de mayúsculas y minúsculas · Acentuación · Signos de puntuación.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">03 · Expresión Oral</div><div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Hablar con claridad y seguridad</div><div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Conversación · Diálogo · Mesa redonda · Panel · Foro · Debate.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">04 · Expresión Escrita</div><div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Redactar con coherencia</div><div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Redacción · Organización de ideas · Coherencia · Cohesión.</div></div>
+          </div>
+          <p class="info-block-title" style="margin-bottom:1rem;">Productos y trabajos realizados</p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;"><div class="info-topic">Exposiciones</div><div class="info-topic">Libro de trabajo</div><div class="info-topic">Proyecto Aula</div></div>
+        </div>
+        <div class="entries-divider"></div>
+        <div class="materia-entries-label"><span>Entradas del blog</span></div>
+        <div class="entries-grid" id="grid-materia5"><p class="empty-state">Aún no hay entradas.</p></div>
+        <button class="add-entry" data-materia="materia5" data-name="Expresión Oral y Escrita II">+ Nueva entrada</button>
+      </div></div>
+    </div>
+
+    <!-- Materia 6 -->
+    <div class="acc-item" data-m="6" data-materia="materia6" data-name="Biología Básica">
+      <button class="acc-btn" aria-expanded="false">
+        <div class="acc-btn-left"><span class="acc-num">06</span><span class="acc-color-dot dot-6"></span><div><div class="acc-title">Biología Básica</div><div class="acc-subtitle">La vida, los organismos y sus procesos</div></div></div>
+        <div class="acc-btn-right"><span class="acc-count" id="count-materia6">0 entradas</span><span class="acc-arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+      </button>
+      <div class="acc-panel"><div class="acc-panel-inner">
+        <div class="materia-info" style="background:#fff;">
+          <div class="materia-info-grid">
+            <div><p class="info-block-title">Descripción</p><p class="info-block-text" id="desc-materia6">Durante este semestre trabajamos diversos temas relacionados con el estudio de los seres vivos y los procesos que hacen posible la vida: la estructura y función de las células, la genética, la ecología, la botánica, los microorganismos y el funcionamiento del cuerpo humano. Este blog reúne los conocimientos adquiridos, los hábitos de estudio, los temas de repaso y las evidencias de los trabajos realizados.</p></div>
+            <div><p class="info-block-title">Temas principales</p><div class="info-topics" id="topics-materia6"><span class="info-topic">Biología Celular</span><span class="info-topic">Genética</span><span class="info-topic">Botánica</span><span class="info-topic">Ecología</span><span class="info-topic">Anatomía Humana</span></div></div>
+          </div>
+        </div>
+        <div class="materia-video"><p class="materia-video-label">Video del equipo</p><div class="video-container" id="vc-materia6"><div class="video-placeholder"><span class="video-placeholder-icon">▶</span><span>Video pendiente</span></div></div></div>
+        <div class="materia-info" style="background:#fff;margin-bottom:2rem;">
+          <p class="info-block-title" style="margin-bottom:1.2rem;">Hábitos para desarrollar el estudio de la biología</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0.8rem;margin-bottom:1.8rem;">
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Estudiar diariamente</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Dedicar 20 a 30 minutos diarios ayuda a comprender mejor los temas y evita estudiar todo en un día antes del examen.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Mapas conceptuales</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Organizan la información y relacionan conceptos importantes, facilitando la memorización.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Dibujos y esquemas</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">La biología tiene muchos elementos visuales que se comprenden mejor mediante ilustraciones.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Colores para clasificar</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Asignar un color a cada tema (ecología, genética, anatomía) facilita la organización visual.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Explicar con tus palabras</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Si puedes explicar un tema sin leer tus apuntes, significa que realmente lo comprendiste.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Relacionar teoría y ejemplos</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Conectar la fotosíntesis con el crecimiento de las plantas, o la genética con el parecido familiar.</div></div>
+          </div>
+          <p class="info-block-title" style="margin-bottom:1.2rem;">Temas del semestre</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0.8rem;margin-bottom:1.8rem;">
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">01 · Introducción a la Biología</div><div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Qué estudia la biología</div><div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Características de los seres vivos · Niveles de organización · Método científico.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">02 · Biología Celular</div><div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">La célula como unidad de vida</div><div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Célula procariota y eucariota · Membrana · Núcleo · Mitocondrias · Cloroplastos.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">03 · Genética</div><div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">La herencia biológica</div><div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">ADN · ARN · Genes · Cromosomas · Leyes de Mendel · Cuadros de Punnett.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">04 · Botánica</div><div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Estructura y reproducción vegetal</div><div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Raíz · Tallo · Hoja · Flor · Fruto · Semilla.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">05 · Ecología</div><div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Ecosistemas y biodiversidad</div><div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Factores bióticos y abióticos · Cadenas alimenticias · Nicho ecológico · Contaminación.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">06 · Anatomía y Fisiología Humana</div><div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Sistemas del cuerpo humano</div><div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Sistema digestivo · Respiratorio · Circulatorio · Nervioso · Reproductor.</div></div>
+          </div>
+          <p class="info-block-title" style="margin-bottom:1rem;">Productos y trabajos realizados</p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;"><div class="info-topic">Mapas conceptuales</div><div class="info-topic">Infografías</div><div class="info-topic">Diagramas de flujo</div><div class="info-topic">Cuadros comparativos</div><div class="info-topic">Prácticas de laboratorio</div></div>
+        </div>
+        <div class="entries-divider"></div>
+        <div class="materia-entries-label"><span>Entradas del blog</span></div>
+        <div class="entries-grid" id="grid-materia6"><p class="empty-state">Aún no hay entradas.</p></div>
+        <button class="add-entry" data-materia="materia6" data-name="Biología Básica">+ Nueva entrada</button>
+      </div></div>
+    </div>
+
+    <!-- Materia 7 -->
+    <div class="acc-item" data-m="7" data-materia="materia7" data-name="Historia de México Contemporáneo II">
+      <button class="acc-btn" aria-expanded="false">
+        <div class="acc-btn-left"><span class="acc-num">07</span><span class="acc-color-dot dot-7"></span><div><div class="acc-title">Historia de México Contemporáneo II</div><div class="acc-subtitle">El pasado que explica el presente</div></div></div>
+        <div class="acc-btn-right"><span class="acc-count" id="count-materia7">0 entradas</span><span class="acc-arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+      </button>
+      <div class="acc-panel"><div class="acc-panel-inner">
+        <div class="materia-info" style="background:#fff;">
+          <div class="materia-info-grid">
+            <div><p class="info-block-title">Descripción</p><p class="info-block-text" id="desc-materia7">Bienvenido a este apartado dedicado a Historia de México Contemporáneo II. Aquí se presentan los hábitos de estudio, los temas del semestre sobre el desarrollo político, económico y social de México, el neoliberalismo y los gobiernos desde Lázaro Cárdenas hasta la actualidad.</p></div>
+            <div><p class="info-block-title">Temas principales</p><div class="info-topics" id="topics-materia7"><span class="info-topic">Neoliberalismo</span><span class="info-topic">Presidentes de México</span><span class="info-topic">Desarrollo político</span><span class="info-topic">Globalización</span><span class="info-topic">Transformaciones sociales</span></div></div>
+          </div>
+        </div>
+        <div class="materia-video"><p class="materia-video-label">Video del equipo</p><div class="video-container" id="vc-materia7"><div class="video-placeholder"><span class="video-placeholder-icon">▶</span><span>Video pendiente</span></div></div></div>
+
+        <div class="materia-info" style="background:#fff;margin-bottom:2rem;">
+          <p class="info-block-title" style="margin-bottom:1.2rem;">Hábitos para desarrollar el aprendizaje</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0.8rem;margin-bottom:1.8rem;">
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;">
+              <div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Lectura constante</div>
+              <div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Leer ayuda a comprender los acontecimientos históricos y sus consecuencias.</div>
+            </div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;">
+              <div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Investigación</div>
+              <div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Buscar información en diversas fuentes permite ampliar los conocimientos sobre cada tema.</div>
+            </div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;">
+              <div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Análisis crítico</div>
+              <div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Reflexionar sobre los hechos históricos ayuda a comprender su impacto en la sociedad actual.</div>
+            </div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;">
+              <div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Organización de información</div>
+              <div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Elaborar esquemas, líneas del tiempo y resúmenes facilita el estudio de los acontecimientos.</div>
+            </div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;">
+              <div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Participación activa</div>
+              <div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Compartir opiniones y participar en clase fortalece la comprensión de los temas.</div>
+            </div>
+          </div>
+
+          <p class="info-block-title" style="margin-bottom:1.2rem;">Temas del semestre</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0.8rem;margin-bottom:1.8rem;">
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;">
+              <div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">01 · Neoliberalismo</div>
+              <div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Modelo económico y apertura de mercados</div>
+              <div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Libre mercado · Privatización · Globalización · Apertura comercial · Economía de mercado.</div>
+            </div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;">
+              <div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">02 · Presidentes de México Contemporáneo</div>
+              <div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">De Lázaro Cárdenas a la actualidad</div>
+              <div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Lázaro Cárdenas · M. Ávila Camacho · M. Alemán · A. Ruiz Cortines · A. López Mateos · G. Díaz Ordaz · L. Echeverría · J. López Portillo · M. de la Madrid · C. Salinas · E. Zedillo · V. Fox · F. Calderón · E. Peña Nieto · A.M. López Obrador · Claudia Sheinbaum.</div>
+            </div>
+          </div>
+
+          <p class="info-block-title" style="margin-bottom:1rem;">Productos y trabajos realizados</p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
+            <div class="info-topic">Lapbooks</div>
+            <div class="info-topic">Infografías</div>
+            <div class="info-topic">Investigaciones</div>
+            <div class="info-topic">Proyecto Aula</div>
+          </div>
+        </div>
+        <div class="entries-divider"></div>
+        <div class="materia-entries-label"><span>Entradas del blog</span></div>
+        <div class="entries-grid" id="grid-materia7"><p class="empty-state">Aún no hay entradas.</p></div>
+        <button class="add-entry" data-materia="materia7" data-name="Historia de México Contemporáneo II">+ Nueva entrada</button>
+      </div></div>
+    </div>
+
+    <!-- Materia 8 -->
+    <div class="acc-item" data-m="8" data-materia="materia8" data-name="Orientación Juvenil y Profesional II">
+      <button class="acc-btn" aria-expanded="false">
+        <div class="acc-btn-left"><span class="acc-num">08</span><span class="acc-color-dot dot-8"></span><div><div class="acc-title">Orientación Juvenil y Profesional II</div><div class="acc-subtitle">Herramientas para tu desarrollo personal</div></div></div>
+        <div class="acc-btn-right"><span class="acc-count" id="count-materia8">0 entradas</span><span class="acc-arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+      </button>
+      <div class="acc-panel"><div class="acc-panel-inner">
+        <div class="materia-info" style="background:#fff;">
+          <div class="materia-info-grid">
+            <div><p class="info-block-title">Descripción</p><p class="info-block-text" id="desc-materia8">Bienvenido a este apartado dedicado a Orientación Juvenil y Profesional II. Aquí se presentan los temas enfocados en la toma de decisiones, elección de carrera, relaciones interpersonales, sexualidad y equidad de género.</p></div>
+            <div><p class="info-block-title">Temas principales</p><div class="info-topics" id="topics-materia8"><span class="info-topic">Elección de carrera</span><span class="info-topic">Relaciones interpersonales</span><span class="info-topic">Sexualidad</span><span class="info-topic">Equidad de género</span><span class="info-topic">Toma de decisiones</span></div></div>
+          </div>
+        </div>
+        <div class="materia-video"><p class="materia-video-label">Video del equipo</p><div class="video-container" id="vc-materia8"><div class="video-placeholder"><span class="video-placeholder-icon">▶</span><span>Video pendiente</span></div></div></div>
+        <div class="materia-info" style="background:#fff;margin-bottom:2rem;">
+          <div style="font-size:.7rem;color:var(--text3);margin-bottom:1.2rem;font-style:italic;">Prof. Alma Rosa Corona Rodríguez</div>
+          <p class="info-block-title" style="margin-bottom:1.2rem;">Hábitos para desarrollar el aprendizaje</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0.8rem;margin-bottom:1.8rem;">
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Reflexión personal</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Analizar fortalezas, intereses y metas ayuda a tomar mejores decisiones para el futuro.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Comunicación efectiva</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Expresar ideas y sentimientos de manera respetuosa favorece las relaciones con los demás.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Respeto y empatía</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Comprender diferentes puntos de vista fortalece la convivencia y las relaciones interpersonales.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Responsabilidad</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Asumir las consecuencias de las decisiones permite un crecimiento personal más consciente.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Participación activa</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Involucrarse en las actividades de clase favorece el desarrollo de habilidades sociales.</div></div>
+          </div>
+          <p class="info-block-title" style="margin-bottom:1.2rem;">Temas del semestre</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0.8rem;margin-bottom:1.8rem;">
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">01 · Proceso de Decisiones para la Elección de Mi Carrera</div><div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Autoconocimiento y proyecto de vida</div><div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Autoconocimiento · Intereses · Aptitudes · Metas personales · Elección profesional.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">02 · Creación de Relaciones Interpersonales</div><div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Vínculos positivos y respetuosos</div><div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Comunicación · Empatía · Respeto · Cooperación · Trabajo en equipo.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">03 · Hablemos de Sexualidad</div><div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Responsabilidad e información</div><div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Sexualidad · Responsabilidad · Autocuidado · Respeto · Toma de decisiones.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">04 · Toma de Decisiones y Equidad de Género</div><div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Inclusión y respeto a la diversidad</div><div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Toma de decisiones · Igualdad · Equidad de género · Derechos · Respeto a la diversidad.</div></div>
+          </div>
+          <p class="info-block-title" style="margin-bottom:1rem;">Productos y trabajos realizados</p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;"><div class="info-topic">Exposiciones</div><div class="info-topic">Ejercicios en cuaderno</div><div class="info-topic">Presentaciones</div><div class="info-topic">Juegos de mesa</div></div>
+        </div>
+
+        <div class="materia-info" style="background:#fff;margin-bottom:2rem;">
+          <p style="font-size:.65rem;color:var(--text3);letter-spacing:.08em;margin-bottom:1.2rem;">Profesora: <strong style="color:var(--text2);">Alma Rosa Corona Rodríguez</strong></p>
+          <p class="info-block-title" style="margin-bottom:1.2rem;">Hábitos para desarrollar el aprendizaje</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0.8rem;margin-bottom:1.8rem;">
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Reflexión personal</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Analizar fortalezas, intereses y metas ayuda a tomar mejores decisiones para el futuro.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Comunicación efectiva</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Expresar ideas y sentimientos de manera respetuosa favorece las relaciones con los demás.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Respeto y empatía</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Comprender diferentes puntos de vista fortalece la convivencia y las relaciones interpersonales.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Responsabilidad</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Asumir las consecuencias de las decisiones permite un crecimiento personal más consciente.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Participación activa</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Involucrarse en las actividades favorece el desarrollo de habilidades sociales.</div></div>
+          </div>
+          <p class="info-block-title" style="margin-bottom:1.2rem;">Temas del semestre</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0.8rem;margin-bottom:1.8rem;">
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">01 · Elección de Carrera</div><div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Autoconocimiento y proyecto de vida</div><div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Autoconocimiento · Intereses · Aptitudes · Metas personales · Elección profesional.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">02 · Relaciones Interpersonales</div><div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Vínculos positivos y respetuosos</div><div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Comunicación · Empatía · Respeto · Trabajo en equipo · Convivencia.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">03 · Hablemos de Sexualidad</div><div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Visión responsable e informada</div><div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Sexualidad · Responsabilidad · Autocuidado · Respeto · Toma de decisiones.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">04 · Toma de Decisiones y Equidad de Género</div><div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Respeto, inclusión y responsabilidad</div><div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Toma de decisiones · Igualdad · Equidad de género · Derechos · Respeto a la diversidad.</div></div>
+          </div>
+          <p class="info-block-title" style="margin-bottom:1rem;">Productos y trabajos realizados</p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
+            <div class="info-topic">Exposiciones</div><div class="info-topic">Ejercicios en cuaderno</div><div class="info-topic">Presentaciones</div><div class="info-topic">Juegos de mesa</div>
+          </div>
+        </div>
+        <div class="entries-divider"></div>
+        <div class="materia-entries-label"><span>Entradas del blog</span></div>
+        <div class="entries-grid" id="grid-materia8"><p class="empty-state">Aún no hay entradas.</p></div>
+        <button class="add-entry" data-materia="materia8" data-name="Orientación Juvenil y Profesional II">+ Nueva entrada</button>
+      </div></div>
+    </div>
+
+    <!-- Materia 9 -->
+    <div class="acc-item" data-m="9" data-materia="materia9" data-name="Comunicación y Liderazgo">
+      <button class="acc-btn" aria-expanded="false">
+        <div class="acc-btn-left"><span class="acc-num">09</span><span class="acc-color-dot dot-9"></span><div><div class="acc-title">Comunicación y Liderazgo</div><div class="acc-subtitle">Influir, conectar y trabajar en equipo</div></div></div>
+        <div class="acc-btn-right"><span class="acc-count" id="count-materia9">0 entradas</span><span class="acc-arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+      </button>
+      <div class="acc-panel"><div class="acc-panel-inner">
+        <div class="materia-info" style="background:#fff;">
+          <div class="materia-info-grid">
+            <div><p class="info-block-title">Descripción</p><p class="info-block-text" id="desc-materia9">Bienvenidos a este apartado del blog dedicado a Comunicación y Liderazgo. Aquí encontrarás información sobre la comunicación humana, la comunicación intrapersonal, los tipos de comunicación, el liderazgo y la toma de decisiones, así como los trabajos realizados durante el semestre.</p></div>
+            <div><p class="info-block-title">Temas principales</p><div class="info-topics" id="topics-materia9"><span class="info-topic">Comunicación Humana</span><span class="info-topic">Comunicación Intrapersonal</span><span class="info-topic">Tipos de Comunicación</span><span class="info-topic">Liderazgo</span></div></div>
+          </div>
+        </div>
+        <div class="materia-video"><p class="materia-video-label">Video del equipo</p><div class="video-container" id="vc-materia9"><div class="video-placeholder"><span class="video-placeholder-icon">▶</span><span>Video pendiente</span></div></div></div>
+        <div class="materia-info" style="background:#fff;margin-bottom:2rem;">
+          <div style="font-size:.7rem;color:var(--text3);margin-bottom:1.2rem;font-style:italic;">Prof. Esther González Sámano</div>
+          <p class="info-block-title" style="margin-bottom:1.2rem;">Hábitos para desarrollar el aprendizaje</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0.8rem;margin-bottom:1.8rem;">
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Participación activa</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Participar en clase ayuda a desarrollar confianza para expresar ideas y colaborar con los demás.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Escucha atenta</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Escuchar con respeto permite comprender mejor los mensajes y valorar diferentes puntos de vista.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Trabajo en equipo</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Colaborar con otras personas favorece el liderazgo, la responsabilidad y la cooperación.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Comunicación efectiva</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Expresar ideas con claridad y respeto facilita la comprensión y fortalece las relaciones.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Reflexión y toma de decisiones</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Analizar las situaciones antes de actuar ayuda a tomar decisiones responsables.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;">Lectura y análisis</div><div style="font-size:.8rem;color:var(--text2);line-height:1.6;font-weight:300;">Contribuye a comprender mejor los temas de comunicación, liderazgo y toma de decisiones.</div></div>
+          </div>
+          <p class="info-block-title" style="margin-bottom:1.2rem;">Temas del semestre</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0.8rem;margin-bottom:1.8rem;">
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">01 · Comunicación Humana</div><div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Intercambio de información, ideas y sentimientos</div><div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Emisor · Receptor · Mensaje · Canal · Código.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">02 · Comunicación Intrapersonal</div><div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">La comunicación con uno mismo</div><div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Autoconocimiento · Reflexión · Autoevaluación.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">03 · Tipos de Comunicación</div><div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Formas de transmitir información</div><div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Comunicación verbal · No verbal · Oral.</div></div>
+            <div style="background:var(--bg3);border:1px solid var(--card-border);border-left:2px solid var(--gold);border-radius:3px;padding:.9rem 1rem;"><div style="font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;">04 · Liderazgo</div><div style="font-size:.75rem;color:var(--gold);margin-bottom:.5rem;opacity:.7;">Influir y orientar hacia un objetivo</div><div style="font-size:.78rem;color:var(--text2);line-height:1.6;font-weight:300;">Responsabilidad · Compromiso · Iniciativa.</div></div>
+          </div>
+          <p class="info-block-title" style="margin-bottom:1rem;">Productos y trabajos realizados</p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;"><div class="info-topic">Libro de trabajo</div><div class="info-topic">Proyecto Aula · Tríptico</div></div>
+        </div>
+        <div class="entries-divider"></div>
+        <div class="materia-entries-label"><span>Entradas del blog</span></div>
+        <div class="entries-grid" id="grid-materia9"><p class="empty-state">Aún no hay entradas.</p></div>
+        <button class="add-entry" data-materia="materia9" data-name="Comunicación y Liderazgo">+ Nueva entrada</button>
+      </div></div>
+    </div>
+
+  </div>
+</main>
+
+<!-- ══ SECCIÓN Q&A ════════════════════════════════════ -->
+<section class="qa-section" id="qa">
+  <div class="qa-header">
+    <h2 class="qa-title">Preguntas del salón</h2>
+    <span class="qa-subtitle">2IV13 · Cualquiera puede preguntar y responder</span>
+  </div>
+  <div class="qa-divider"></div>
+
+  <div class="qa-form">
+    <p class="qa-form-title">Hacer una pregunta</p>
+    <div class="qa-input-row">
+      <input type="text" class="qa-input" id="qa-author" placeholder="Tu nombre"/>
+      <input type="text" class="qa-input" id="qa-materia-ref" placeholder="Materia relacionada (opcional)"/>
+    </div>
+    <textarea class="qa-input" id="qa-question" placeholder="Escribe tu pregunta…" style="min-height:80px;display:block;resize:vertical;"></textarea>
+    <button class="qa-btn" id="qa-submit">Publicar pregunta</button>
+  </div>
+
+  <div id="qa-threads">
+    <p class="qa-empty" id="qa-empty">Aún no hay preguntas. ¡Sé el primero del salón!</p>
+  </div>
+</section>
+
+<!-- ══ FOOTER ═════════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">Proyecto Aula</div>
+        <div style="font-size:0.68rem;color:#c9a458;font-style:italic;margin-top:0.15rem;">Hábitos de estudio para el éxito escolar</div>
+        <div class="footer-school">CECyT No. 2 &ldquo;Miguel Bernard Perales&rdquo; · IPN · <span id="year"></span></div>
+      </div>
+      <div class="footer-teacher">Bajo la guía de <span>Janet Meneses Ocampo</span></div>
+    </div>
+    <div>
+      <p class="team-label">Equipo</p>
+      <div class="team-list">
+        <!-- Ricardo — director -->
+        <div class="team-member">
+          <div class="team-avatar" style="width:44px;height:44px;font-size:11px;background:#1e1a10;border:1px solid var(--gold);color:var(--gold);">RB</div>
+          <div>
+            <div class="team-name" style="color:var(--gold);font-size:0.85rem;">Ricardo Benítez Alvarado</div>
+            <div class="team-role" style="color:var(--gold);opacity:0.55;font-size:0.67rem;letter-spacing:0.06em;">Director de proyecto · Desarrollo & arquitectura</div>
+          </div>
+        </div>
+        <span style="color:var(--text3);align-self:center;padding:0 0.3rem;">·</span>
+        <!-- Nayely -->
+        <div class="team-member">
+          <div class="team-avatar" style="width:38px;height:38px;background:#0d1e30;border:1px solid #78b8e0;color:#78b8e0;">IN</div>
+          <div>
+            <div class="team-name" style="font-size:0.82rem;color:#a8d4f0;">Isis Nayely Alvarado Ramírez</div>
+            <div class="team-role" style="color:#78b8e0;font-size:0.67rem;letter-spacing:0.06em;">Dirección creativa & identidad visual</div>
+          </div>
+        </div>
+        <span style="color:var(--text3);align-self:center;padding:0 0.3rem;">·</span>
+        <!-- Claude -->
+        <div class="team-member">
+          <div class="team-avatar" style="width:38px;height:38px;background:#14102a;border:1px solid #9880e0;color:#9880e0;">AI</div>
+          <div>
+            <div class="team-name" style="font-size:0.82rem;color:#c0b0f0;">Claude · Anthropic</div>
+            <div class="team-role" style="color:#9880e0;font-size:0.67rem;letter-spacing:0.06em;">Ingeniería & desarrollo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-copy">Hecho con dedicación · Salón 2IV13 · Siempre disponible para el equipo</div>
+  </div>
+</footer>
+
+<!-- ══ SCRIPT ═════════════════════════════════════════ -->
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Progress bar
+window.addEventListener('scroll', function() {
+  var pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+  document.getElementById('progress-bar').style.width = pct + '%';
+});
+
+// ── STORAGE ──────────────────────────────────────────
+var SK   = 'pa_entries_v2';
+var TK   = 'pa_tags_v2';
+var VK   = 'pa_videos_v2';
+var QAK  = 'pa_qa_v2';
+var LS   = (function(){ try{ localStorage.setItem('_t','1'); localStorage.removeItem('_t'); return true; } catch(e){ return false; } })();
+function lsGet(k){ try{ return LS ? JSON.parse(localStorage.getItem(k)) : null; } catch(e){ return null; } }
+function lsSet(k,v){ try{ if(LS) localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+
+// ── VIDEOS POR MATERIA ────────────────────────────────
+var MATERIAS = ['materia1','materia2','materia3','materia4','materia5','materia6','materia7','materia8','materia9'];
+
+function getVideos(){ return lsGet(VK) || {}; }
+function setVideo(materia, filename){
+  var v = getVideos(); v[materia] = filename; lsSet(VK, v);
+}
+
+function renderVideo(materia, filename){
+  var vc = document.getElementById('vc-' + materia);
+  if(!vc) return;
+  if(!filename || filename.trim() === ''){
+    vc.innerHTML = '<div class="video-placeholder"><span class="video-placeholder-icon">▶</span><span>Video pendiente</span></div>';
+    return;
+  }
+  // YouTube
+  var embed = getYTEmbed(filename);
+  if(embed){
+    var vid2 = filename; // store original
+    var vId = embed.split('/embed/')[1].split('?')[0];
+    var thumb = 'https://img.youtube.com/vi/' + vId + '/hqdefault.jpg';
+    vc.innerHTML = '';
+    var facade = document.createElement('div');
+    facade.className = 'yt-facade';
+    facade.style.minHeight = '100%';
+    facade.innerHTML = '<img src="' + thumb + '" alt="thumb"/><div class="yt-play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>';
+    facade.onclick = (function(e, u){ return function(){
+      var iframe = document.createElement('iframe');
+      iframe.src = u + '&autoplay=1';
+      iframe.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;border:none;';
+      iframe.allow = 'accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture';
+      iframe.allowFullscreen = true;
+      e.appendChild(iframe);
+      var img = e.querySelector('img'); if(img) img.style.display='none';
+      var pb = e.querySelector('.yt-play-btn'); if(pb) pb.style.display='none';
+      e.onclick = null; e.style.cursor='default';
+    }; })(facade, embed);
+    vc.appendChild(facade);
+    return;
+  }
+  // Local file
+  vc.innerHTML = '';
+  var vid = document.createElement('video');
+  vid.controls = true;
+  vid.preload = 'metadata';
+  vid.style.cssText = 'width:100%;height:100%;display:block;object-fit:contain;background:#000;';
+  var src = document.createElement('source');
+  src.src = filename; src.type = 'video/mp4';
+  vid.appendChild(src);
+  var errDiv = document.createElement('div');
+  errDiv.className = 'video-placeholder';
+  errDiv.style.display = 'none';
+  errDiv.innerHTML = '<span class="video-placeholder-icon">⚠️</span><span>Video no encontrado</span><span style="font-size:.7rem;color:var(--gold2);">Coloca "' + filename + '" en la misma carpeta</span>';
+  vid.addEventListener('error', function(){ vid.style.display='none'; errDiv.style.display='flex'; });
+  vc.appendChild(vid);
+  vc.appendChild(errDiv);
+}
+
+function initVideos(){
+  var saved = getVideos();
+  var defaults = {
+    materia1: 'geometria.mp4',
+    materia2: 'filosofia.mp4',
+    materia3: 'computacion.mp4',
+    materia4: 'ingles.mp4',
+    materia5: 'expresion.mp4',
+    materia6: '1000039583.mp4',
+    materia7: 'historia.mp4',
+    materia8: 'orientacion.mp4',
+    materia9: 'liderazgo.mp4'
+  };
+  MATERIAS.forEach(function(m){ renderVideo(m, saved[m] || defaults[m] || ''); });
+}
+initVideos();
+
+// ── ACORDEÓN ─────────────────────────────────────────
+document.querySelectorAll('.acc-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var item = btn.closest('.acc-item');
+    var isOpen = item.classList.contains('open');
+    document.querySelectorAll('.acc-item.open').forEach(function(el){
+      el.classList.remove('open');
+      el.querySelector('.acc-btn').setAttribute('aria-expanded','false');
+    });
+    if(!isOpen){
+      item.classList.add('open');
+      btn.setAttribute('aria-expanded','true');
+      setTimeout(function(){
+        var top = item.getBoundingClientRect().top + window.scrollY - 70;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+      }, 60);
+    }
+  });
+});
+
+// ── HELPERS ───────────────────────────────────────────
+function getYTEmbed(url){
+  if(!url) return null;
+  var patterns = [/youtube\.com\/watch\?v=([a-zA-Z0-9_-]{11})/, /youtu\.be\/([a-zA-Z0-9_-]{11})/, /youtube\.com\/embed\/([a-zA-Z0-9_-]{11})/];
+  for(var i=0;i<patterns.length;i++){
+    var m = url.match(patterns[i]);
+    if(m) return 'https://www.youtube.com/embed/'+m[1]+'?rel=0&modestbranding=1';
+  }
+  return null;
+}
+
+function formatDate(val){
+  if(!val) return '';
+  var p = val.split('-');
+  var months=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  return parseInt(p[2])+' '+months[parseInt(p[1])-1]+' '+p[0];
+}
+
+function escHtml(str){
+  if(str===null||str===undefined) return '';
+  return String(str)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;')
+    .replace(/'/g,'&#39;');
+}
+
+function mkEl(tag, attrs, children){
+  var e = document.createElement(tag);
+  if(attrs) Object.keys(attrs).forEach(function(k){
+    if(k==='style'){ e.style.cssText = attrs[k]; }
+    else if(k==='class'){ e.className = attrs[k]; }
+    else { e.setAttribute(k, attrs[k]); }
+  });
+  if(children) [].concat(children).forEach(function(c){
+    if(!c) return;
+    if(typeof c==='string') e.appendChild(document.createTextNode(c));
+    else e.appendChild(c);
+  });
+  return e;
+}
+
+// ── ENTRIES ───────────────────────────────────────────
+function updateCount(materia){
+  var grid = document.getElementById('grid-'+materia);
+  var n = grid.querySelectorAll('.entry-card').length;
+  var el = document.getElementById('count-'+materia);
+  if(el) el.textContent = n===0?'0 entradas':n===1?'1 entrada':n+' entradas';
+}
+
+function buildCard(entry){
+  var id=entry.id, materia=entry.materia, title=entry.title||'';
+  var date=entry.date||'', author=entry.author||'';
+  var tagName=entry.tagName||'', tagColor=entry.tagColor||'#c9a458';
+  var summary=entry.summary||'', body=entry.body||'';
+  var img=entry.img||null, video=entry.video||'';
+
+  var hasBody = body.trim().length>0;
+  var isLocal = video && !video.startsWith('http') && video.trim().length>0;
+  var embed   = getYTEmbed(video);
+  var isYT    = !!embed;
+  var hasExp  = hasBody || isYT || isLocal;
+
+  var card = mkEl('article',{'class':'entry-card','id':id});
+
+  // Media
+  if(isLocal){
+    var vw = mkEl('div',{'class':'entry-video-wrap'});
+    var vid = mkEl('video',{'controls':'','preload':'metadata','style':'width:100%;height:100%;min-height:300px;display:block;background:#000;'});
+    vid.appendChild(mkEl('source',{'src':video,'type':'video/mp4'}));
+    var ve = mkEl('div',{'style':'display:none;width:100%;min-height:300px;background:#111;color:#888;font-size:11px;letter-spacing:.08em;text-transform:uppercase;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;padding:1rem;text-align:center;'});
+    ve.innerHTML='<div style="font-size:1.5rem">⚠️</div><div>Video no encontrado</div><div style="font-size:10px;color:var(--gold2);margin-top:.3rem;">Coloca <strong>'+escHtml(video)+'</strong> junto al HTML</div>';
+    vid.addEventListener('error',function(){ vid.style.display='none'; ve.style.display='flex'; });
+    vw.appendChild(vid); vw.appendChild(ve); card.appendChild(vw);
+  } else if(isYT){
+    var vId2 = embed.split('/embed/')[1].split('?')[0];
+    var th = 'https://img.youtube.com/vi/'+vId2+'/hqdefault.jpg';
+    var facade = mkEl('div',{'class':'yt-facade','id':'facade-'+id});
+    facade.onclick=(function(fac,em){ return function(){ loadYT(fac,em); }; })(facade,embed);
+    var ti2 = mkEl('img',{'src':th,'alt':'thumb'});
+    var pb = mkEl('div',{'class':'yt-play-btn'});
+    pb.innerHTML='<svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>';
+    facade.appendChild(ti2); facade.appendChild(pb);
+    card.appendChild(mkEl('div',{'class':'entry-video-wrap'},facade));
+  } else if(img){
+    card.appendChild(mkEl('img',{'class':'entry-img','src':img,'alt':title}));
+  } else {
+    card.appendChild(mkEl('div',{'class':'entry-img-placeholder'},'Sin imagen'));
+  }
+
+  // Body
+  var bd = mkEl('div',{'class':'entry-body'});
+  var mt = mkEl('div',{'class':'entry-meta'});
+  mt.appendChild(mkEl('span',{'class':'entry-date'},formatDate(date)||'Sin fecha'));
+  if(author) mt.appendChild(mkEl('span',{'class':'entry-author'},author));
+  bd.appendChild(mt);
+  bd.appendChild(mkEl('h3',{'class':'entry-card-title'},title));
+  if(summary) bd.appendChild(mkEl('p',null,summary));
+  if(hasBody){ var fc=mkEl('div',{'class':'entry-full-content'}); fc.textContent=body; bd.appendChild(fc); }
+  var ac = mkEl('div',{'style':'display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin-top:.75rem;'});
+  if(tagName) ac.appendChild(mkEl('span',{'class':'entry-tag','style':'background:'+tagColor},tagName));
+  if(hasExp) ac.appendChild(mkEl('button',{'class':'btn-expand','data-action':'expand'},'Leer más ↓'));
+  ac.appendChild(mkEl('button',{'class':'btn-collapse','data-action':'collapse'},'Cerrar ↑'));
+  ac.appendChild(mkEl('button',{'class':'btn-delete','data-action':'delete','data-id':id,'data-materia':materia},'Eliminar'));
+  bd.appendChild(ac);
+  card.appendChild(bd);
+  return card;
+}
+
+function loadYT(facade, embed){
+  var iframe = document.createElement('iframe');
+  iframe.src = embed+'&autoplay=1';
+  iframe.style.cssText='position:absolute;top:0;left:0;right:0;bottom:0;width:100%;height:100%;border:none;';
+  iframe.allow='accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture';
+  iframe.allowFullscreen=true;
+  facade.appendChild(iframe);
+  var img=facade.querySelector('img'); if(img) img.style.display='none';
+  var pb=facade.querySelector('.yt-play-btn'); if(pb) pb.style.display='none';
+  facade.onclick=null; facade.style.cursor='default';
+}
+
+function renderMateria(materia, entries){
+  var grid = document.getElementById('grid-'+materia);
+  grid.innerHTML='';
+  if(!entries || entries.length===0){
+    grid.innerHTML='<p class="empty-state">Aún no hay entradas.</p>';
+  } else {
+    entries.forEach(function(e){ grid.appendChild(buildCard(e)); });
+  }
+  updateCount(materia);
+}
+
+function initEntries(){
+  var data = lsGet(SK) || {};
+  MATERIAS.forEach(function(m){ renderMateria(m, data[m]||[]); });
+}
+initEntries();
+
+// Toggle expand card
+function toggleCard(id){
+  var card = document.getElementById(id);
+  if(!card) return;
+  var isExp = card.classList.contains('expanded');
+  var grid = card.closest('.entries-grid');
+  grid.querySelectorAll('.entry-card.expanded').forEach(function(c){ c.classList.remove('expanded'); });
+  grid.classList.remove('has-expanded');
+  if(!isExp){
+    card.classList.add('expanded');
+    grid.classList.add('has-expanded');
+    setTimeout(function(){
+      var top = card.getBoundingClientRect().top + window.scrollY - 80;
+      window.scrollTo({ top:top, behavior:'smooth' });
+    },50);
+  }
+}
+
+function deleteEntry(id, materia){
+  var cardEl = document.getElementById(id);
+  if(cardEl){
+    var grid = cardEl.closest('.entries-grid');
+    cardEl.remove();
+    if(grid && !grid.querySelector('.entry-card')){
+      grid.innerHTML='<p class="empty-state">Aún no hay entradas.</p>';
+      grid.classList.remove('has-expanded');
+    }
+    updateCount(materia);
+  }
+  var data = lsGet(SK)||{};
+  if(data[materia]) data[materia]=data[materia].filter(function(e){ return e.id!==id; });
+  lsSet(SK, data);
+}
+
+// Event delegation
+document.addEventListener('click', function(e){
+  var btn = e.target;
+  if(!btn) return;
+  var action = btn.getAttribute('data-action');
+  if(!action) return;
+  e.stopPropagation();
+  if(action==='expand'||action==='collapse'){
+    var card = btn.closest('.entry-card');
+    if(card) toggleCard(card.id);
+  } else if(action==='delete'){
+    deleteEntry(btn.getAttribute('data-id'), btn.getAttribute('data-materia'));
+  }
+});
+
+// ── TAG SELECTOR ──────────────────────────────────────
+var selTagId=null, selTagName=null, selTagColor=null;
+var DEF_TAGS=[
+  {id:'t1',name:'Introducción',color:'#7b9ea6'},{id:'t2',name:'Célula',color:'#6aab7a'},
+  {id:'t3',name:'Figuras',color:'#5b8dd9'},{id:'t4',name:'Álgebra',color:'#c0784a'},
+  {id:'t5',name:'Historia',color:'#a0785a'},{id:'t6',name:'Vocabulario',color:'#8a6bbf'},
+  {id:'t7',name:'Reflexión',color:'#c0906a'},{id:'t8',name:'Tecnología',color:'#4a9a8a'},
+  {id:'t9',name:'Vocación',color:'#b07aaa'},{id:'t10',name:'Liderazgo',color:'#c9a458'},
+  {id:'t11',name:'Oralidad',color:'#8aaa4a'},{id:'t12',name:'Motivación',color:'#d4a020'}
+];
+function getTags(){ return lsGet(TK)||DEF_TAGS; }
+
+function renderTags(){
+  var tags=getTags(), sel=document.getElementById('tag-selector');
+  sel.innerHTML='';
+  tags.forEach(function(tag){
+    var btn=document.createElement('button');
+    btn.type='button';
+    btn.className='tag-option'+(selTagId===tag.id?' selected':'');
+    btn.style.background=tag.color;
+    btn.textContent=tag.name;
+    var isDef=DEF_TAGS.find(function(d){ return d.id===tag.id; });
+    if(!isDef){
+      var del=document.createElement('button');
+      del.type='button';
+      del.style.cssText='margin-left:.3rem;background:none;border:none;color:rgba(255,255,255,.7);cursor:pointer;font-size:.8rem;';
+      del.textContent='×';
+      del.addEventListener('click',function(e){ e.stopPropagation(); var ts=getTags().filter(function(t){ return t.id!==tag.id; }); lsSet(TK,ts); if(selTagId===tag.id) selTagId=selTagName=selTagColor=null; renderTags(); });
+      btn.appendChild(del);
+    }
+    btn.addEventListener('click',function(){
+      if(selTagId===tag.id){ selTagId=selTagName=selTagColor=null; }
+      else { selTagId=tag.id; selTagName=tag.name; selTagColor=tag.color; }
+      renderTags();
+    });
+    sel.appendChild(btn);
+  });
+}
+
+document.getElementById('btn-tag-add').addEventListener('click',function(){
+  var ni=document.getElementById('new-tag-name'), ci=document.getElementById('new-tag-color');
+  var name=ni.value.trim(); if(!name){ ni.focus(); return; }
+  var tags=getTags(), nt={id:'c-'+Date.now(),name:name,color:ci.value};
+  tags.push(nt); lsSet(TK,tags);
+  ni.value=''; selTagId=nt.id; selTagName=nt.name; selTagColor=nt.color;
+  renderTags();
+});
+document.getElementById('new-tag-name').addEventListener('keydown',function(e){ if(e.key==='Enter') document.getElementById('btn-tag-add').click(); });
+
+// ── MODAL ─────────────────────────────────────────────
+var overlay=document.getElementById('modal-overlay');
+var curMateria=null, imgDataUrl=null;
+
+document.querySelectorAll('.add-entry').forEach(function(btn){
+  btn.addEventListener('click',function(e){
+    e.stopPropagation();
+    curMateria=btn.dataset.materia;
+    document.getElementById('modal-subject-tag').textContent=btn.dataset.name;
+    resetForm(); renderTags();
+    overlay.classList.add('open'); document.body.style.overflow='hidden';
+  });
+});
+
+function closeModal(){ overlay.classList.remove('open'); document.body.style.overflow=''; }
+document.getElementById('modal-close').addEventListener('click',closeModal);
+document.getElementById('btn-cancel').addEventListener('click',closeModal);
+overlay.addEventListener('click',function(e){ if(e.target===overlay) closeModal(); });
+
+var imgInput=document.getElementById('f-image');
+var imgPrev=document.getElementById('img-preview');
+imgInput.addEventListener('change',function(){
+  var f=imgInput.files[0];
+  if(!f){ imgPrev.style.display='none'; imgDataUrl=null; return; }
+  var r=new FileReader();
+  r.onload=function(e){ imgDataUrl=e.target.result; imgPrev.src=imgDataUrl; imgPrev.style.display='block'; };
+  r.readAsDataURL(f);
+});
+
+document.getElementById('btn-submit').addEventListener('click',function(){
+  var title=document.getElementById('f-title').value.trim();
+  var date=document.getElementById('f-date').value;
+  var author=document.getElementById('f-author').value.trim();
+  var summary=document.getElementById('f-summary').value.trim();
+  var body=document.getElementById('f-content').value.trim();
+  var video=document.getElementById('f-video').value.trim();
+  if(!title){ document.getElementById('f-title').focus(); return; }
+
+  var entry={
+    id:'e-'+Date.now(), materia:curMateria,
+    title:title, date:date, author:author, summary:summary, body:body, video:video,
+    tagId:selTagId, tagName:selTagName, tagColor:selTagColor, img:imgDataUrl||null
+  };
+
+  // Save to video section if video provided and no materia video yet
+  if(video){
+    var vs=getVideos();
+    if(!vs[curMateria]){ setVideo(curMateria,video); renderVideo(curMateria,video); }
+  }
+
+  var data=lsGet(SK)||{};
+  if(!data[curMateria]) data[curMateria]=[];
+  data[curMateria].push(entry);
+  lsSet(SK,data);
+
+  var grid=document.getElementById('grid-'+curMateria);
+  var empty=grid.querySelector('.empty-state'); if(empty) empty.remove();
+  grid.appendChild(buildCard(entry));
+  updateCount(curMateria);
+  closeModal();
+});
+
+function resetForm(){
+  ['f-title','f-date','f-author','f-summary','f-content','f-video'].forEach(function(fid){ document.getElementById(fid).value=''; });
+  imgInput.value=''; imgPrev.style.display='none'; imgPrev.src='';
+  imgDataUrl=null; selTagId=selTagName=selTagColor=null;
+}
+
+// ── Q&A ───────────────────────────────────────────────
+function getQA(){ return lsGet(QAK)||[]; }
+function saveQA(d){ lsSet(QAK,d); }
+
+function renderQA(){
+  var threads=getQA();
+  var container=document.getElementById('qa-threads');
+  var empty=document.getElementById('qa-empty');
+  container.innerHTML='';
+  if(threads.length===0){
+    var ep=document.createElement('p');
+    ep.className='qa-empty'; ep.id='qa-empty';
+    ep.textContent='Aún no hay preguntas. ¡Sé el primero del salón!';
+    container.appendChild(ep);
+    return;
+  }
+  threads.forEach(function(t, ti){
+    var thread=document.createElement('div');
+    thread.className='qa-thread';
+    thread.id='thread-'+t.id;
+
+    var replies=t.replies||[];
+    var rCount=replies.length;
+
+    var header=document.createElement('div');
+    header.className='qa-thread-header';
+    header.innerHTML='<div><div class="qa-thread-q">'+escHtml(t.question)+'</div><div class="qa-thread-meta">'+escHtml(t.author)+' · '+formatDate(t.date)+(t.materiaRef?' · '+escHtml(t.materiaRef):'')+'</div></div><span class="qa-thread-badge">'+(rCount===0?'Sin respuestas':rCount===1?'1 respuesta':rCount+' respuestas')+'</span>';
+    header.addEventListener('click',function(){
+      thread.classList.toggle('open');
+    });
+    thread.appendChild(header);
+
+    var repliesDiv=document.createElement('div');
+    repliesDiv.className='qa-replies';
+
+    replies.forEach(function(r){
+      var rep=document.createElement('div');
+      rep.className='qa-reply';
+      rep.innerHTML='<div class="qa-reply-text">'+escHtml(r.text)+'</div><div class="qa-reply-meta">'+escHtml(r.author)+' · '+formatDate(r.date)+'</div>';
+      repliesDiv.appendChild(rep);
+    });
+
+    // Reply form
+    var rf=document.createElement('div');
+    rf.className='qa-reply-form';
+    var rcol=document.createElement('div');
+    rcol.className='qa-reply-col';
+    var rtxt=document.createElement('textarea');
+    rtxt.className='qa-reply-input'; rtxt.placeholder='Escribe tu respuesta…';
+    var rbtn=document.createElement('button');
+    rbtn.className='qa-reply-btn'; rbtn.textContent='Responder';
+    rbtn.addEventListener('click',(function(idx, inp, rname){
+      return function(){
+        var txt=inp.value.trim();
+        var name=rname.value.trim()||'Anónimo';
+        if(!txt) return;
+        var qa=getQA();
+        if(!qa[idx].replies) qa[idx].replies=[];
+        qa[idx].replies.push({text:txt, author:name, date:new Date().toISOString().split('T')[0]});
+        saveQA(qa); renderQA();
+      };
+    })(ti, rtxt, (function(){
+      var rn=document.createElement('input');
+      rn.type='text'; rn.className='qa-reply-name'; rn.placeholder='Tu nombre';
+      rf.appendChild(rn);
+      return rn;
+    })()));
+    rcol.appendChild(rtxt); rcol.appendChild(rbtn);
+    rf.appendChild(rcol);
+    repliesDiv.appendChild(rf);
+    thread.appendChild(repliesDiv);
+    container.appendChild(thread);
+  });
+}
+renderQA();
+
+document.getElementById('qa-submit').addEventListener('click',function(){
+  var author=document.getElementById('qa-author').value.trim()||'Anónimo';
+  var question=document.getElementById('qa-question').value.trim();
+  var materiaRef=document.getElementById('qa-materia-ref').value.trim();
+  if(!question){ document.getElementById('qa-question').focus(); return; }
+  var qa=getQA();
+  qa.unshift({ id:'q-'+Date.now(), author:author, question:question, materiaRef:materiaRef, date:new Date().toISOString().split('T')[0], replies:[] });
+  saveQA(qa);
+  document.getElementById('qa-author').value='';
+  document.getElementById('qa-question').value='';
+  document.getElementById('qa-materia-ref').value='';
+  renderQA();
+});
+</script>
+</body>
+</html>
